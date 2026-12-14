@@ -1,0 +1,27 @@
+name: CI Savoir+
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installation de Java 21 avec cache Maven
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Droits d'exécution du Maven Wrapper
+        run: chmod +x mvnw
+
+      - name: Compilation et vérification complète (tests et ArchUnit)
+        run: ./mvnw verify
