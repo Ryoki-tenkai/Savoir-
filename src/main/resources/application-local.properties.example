@@ -1,0 +1,8 @@
+# Copiez ce fichier vers application-local.properties (à la racine du projet)
+# pour définir vos paramètres locaux sans jamais les versionner.
+#
+# Exemple PostgreSQL local :
+# spring.profiles.active=postgres
+# spring.datasource.url=jdbc:postgresql://localhost:5432/savoirplus
+# spring.datasource.username=savoirplus
+# spring.datasource.password=REMPLACER_PAR_MOT_DE_PASSE_LOCAL

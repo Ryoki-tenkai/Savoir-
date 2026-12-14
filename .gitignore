@@ -1,0 +1,18 @@
+# Répertoires générés et données locales
+target/
+data/
+*.log
+
+# Configuration locale contenant d'éventuels secrets
+application-local.properties
+src/main/resources/application-local.properties
+
+# Fichiers d'éditeurs et système
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
