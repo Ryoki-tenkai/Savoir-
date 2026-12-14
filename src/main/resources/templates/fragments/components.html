@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Icône issue du sprite SVG local -->
+<svg th:fragment="icon(name)" class="sp-icon" aria-hidden="true" focusable="false">
+  <use th:attr="href=@{/icons/icons.svg} + '#icon-' + ${name}"></use>
+</svg>
+
+<!-- Zone de messages flash après redirection -->
+<div th:fragment="flash" aria-live="polite">
+  <div th:if="${flashSuccess != null}" class="alert alert-success d-flex align-items-center gap-2" role="status">
+    <svg class="sp-icon" aria-hidden="true"><use th:attr="href=@{/icons/icons.svg#icon-check}"></use></svg>
+    <span th:text="#{${flashSuccess}}"></span>
+  </div>
+  <div th:if="${flashError != null}" class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+    <svg class="sp-icon" aria-hidden="true"><use th:attr="href=@{/icons/icons.svg#icon-alert}"></use></svg>
+    <span th:text="#{${flashError}}"></span>
+  </div>
+</div>
+
+<!-- Bouton lien réutilisable -->
+<a th:fragment="button(labelKey, url, variant)"
+   th:href="@{${url}}"
+   th:class="'btn ' + (${variant} ?: 'btn-primary')"
+   th:text="#{${labelKey}}"></a>
+
+<!-- Alerte générique -->
+<div th:fragment="alert(variant, messageKey)"
+     th:class="'alert alert-' + (${variant} ?: 'info') + ' d-flex align-items-center gap-2'"
+     th:attr="role=${variant == 'danger' ? 'alert' : 'status'}">
+  <svg class="sp-icon" aria-hidden="true">
+    <use th:attr="href=@{/icons/icons.svg} + '#icon-' + (${variant == 'success' ? 'check' : 'alert'})"></use>
+  </svg>
+  <span th:text="#{${messageKey}}"></span>
+</div>
+
+<!-- Carte générique -->
+<div th:fragment="card(titleKey, bodyContent)" class="card sp-card">
+  <div class="card-body">
+    <h2 class="h5 card-title mb-2" th:text="#{${titleKey}}"></h2>
+    <div th:replace="${bodyContent}"></div>
+  </div>
+</div>
+
+<!-- Pastille de matière contrastée -->
+<span th:fragment="subjectPill(label, variant)"
+      th:class="'sp-subject-pill ' + (${variant} == 'green' ? 'sp-subject-pill-green' : (${variant} == 'amber' ? 'sp-subject-pill-amber' : ''))"
+      th:text="${label}"></span>
+
+<!-- Carte de leçon avec vignette générée en CSS -->
+<article th:fragment="lessonCard(title, subjectName, metaText, durationText, url)" class="card sp-card h-100">
+  <div class="card-body d-flex flex-column gap-3">
+    <div class="sp-lesson-thumb" aria-hidden="true">
+      <span class="sp-lesson-thumb-initial" th:text="${#strings.substring(subjectName, 0, 1)}"></span>
+      <span class="sp-lesson-duration" th:if="${durationText != null}" th:text="${durationText}"></span>
+    </div>
+    <div>
+      <span th:replace="~{fragments/components :: subjectPill(${subjectName}, 'default')}"></span>
+      <h3 class="h6 mt-2 mb-1">
+        <a th:href="@{${url}}" class="stretched-link text-decoration-none text-reset" th:text="${title}"></a>
+      </h3>
+      <p class="sp-muted small mb-0" th:text="${metaText}"></p>
+    </div>
+  </div>
+</article>
+
+<!-- Champ de formulaire accessible avec message d'erreur -->
+<div th:fragment="formField(id, name, labelKey, type, value, errorKey)" class="mb-3">
+  <label th:for="${id}" class="form-label fw-semibold" th:text="#{${labelKey}}"></label>
+  <input th:id="${id}"
+         th:name="${name}"
+         th:type="${type}"
+         th:value="${value}"
+         th:class="'form-control' + (${errorKey != null} ? ' is-invalid' : '')"
+         th:attr="aria-invalid=${errorKey != null},aria-describedby=${errorKey != null ? id + '-error' : null}" />
+  <div th:if="${errorKey != null}"
+       th:id="${id + '-error'}"
+       class="invalid-feedback d-block"
+       th:text="#{${errorKey}}"></div>
+</div>
+
+<!-- Tableau responsive -->
+<div th:fragment="tableWrapper(headContent, bodyContent)" class="table-responsive card sp-card">
+  <table class="table table-hover align-middle mb-0">
+    <thead th:replace="${headContent}"></thead>
+    <tbody th:replace="${bodyContent}"></tbody>
+  </table>
+</div>
+
+<!-- Pagination accessible -->
+<nav th:fragment="pagination(currentPage, totalPages, baseUrl)"
+     th:if="${totalPages > 1}"
+     th:attr="aria-label=#{core.components.pagination_label}">
+  <ul class="pagination flex-wrap gap-1 mb-0">
+    <li th:class="'page-item' + (${currentPage <= 0} ? ' disabled' : '')">
+      <a class="page-link"
+         th:href="@{${baseUrl}(page=${currentPage - 1})}"
+         th:text="#{core.components.pagination_prev}"></a>
+    </li>
+    <li th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+        th:class="'page-item' + (${i == currentPage} ? ' active' : '')">
+      <a class="page-link"
+         th:href="@{${baseUrl}(page=${i})}"
+         th:attr="aria-current=${i == currentPage ? 'page' : null}"
+         th:text="${i + 1}"></a>
+    </li>
+    <li th:class="'page-item' + (${currentPage >= totalPages - 1} ? ' disabled' : '')">
+      <a class="page-link"
+         th:href="@{${baseUrl}(page=${currentPage + 1})}"
+         th:text="#{core.components.pagination_next}"></a>
+    </li>
+  </ul>
+</nav>
+
+<!-- Fil d'Ariane -->
+<nav th:fragment="breadcrumb(trail)" th:attr="aria-label=#{core.components.breadcrumb_label}">
+  <ol class="breadcrumb mb-3">
+    <li th:each="step, stat : ${trail}"
+        th:class="'breadcrumb-item' + (${stat.last} ? ' active' : '')"
+        th:attr="aria-current=${stat.last ? 'page' : null}">
+      <a th:if="${!stat.last}" th:href="@{${step.url}}" th:text="#{${step.labelKey}}"></a>
+      <span th:if="${stat.last}" th:text="#{${step.labelKey}}"></span>
+    </li>
+  </ol>
+</nav>
+
+<!-- Barre de progression sans style en ligne (compatible CSP stricte) -->
+<div th:fragment="progressBar(percent, labelKey)">
+  <div class="d-flex justify-content-between small fw-semibold mb-1">
+    <span th:text="#{${labelKey}}"></span>
+    <span th:text="${percent + '%'}"></span>
+  </div>
+  <progress class="sp-progress"
+            th:value="${percent}"
+            max="100"
+            th:attr="aria-label=#{${labelKey}}"></progress>
+</div>
+
+<!-- État vide -->
+<div th:fragment="emptyState(messageKey)" class="card sp-card p-4 text-center">
+  <div class="d-flex flex-column align-items-center gap-2">
+    <svg class="sp-icon" aria-hidden="true"><use th:attr="href=@{/icons/icons.svg#icon-compass}"></use></svg>
+    <p class="sp-muted mb-0" th:text="#{${messageKey}}"></p>
+  </div>
+</div>
+
+<!-- Conteneur vidéo 16/9 (iframe autorisée ou balise video HTML5 avec preload=metadata) -->
+<div th:fragment="videoContainer(videoType, videoSource, title)" class="sp-video-16x9">
+  <iframe th:if="${videoType == 'EMBED'}"
+          th:src="${videoSource}"
+          th:title="${title}"
+          loading="lazy"
+          allow="accelerometer; encrypted-media; picture-in-picture"
+          allowfullscreen></iframe>
+  <video th:if="${videoType == 'FILE'}"
+         controls
+         preload="metadata"
+         th:attr="aria-label=${title}">
+    <source th:src="${videoSource}" />
+    <span th:text="#{core.components.video_fallback}"></span>
+  </video>
+</div>
+
+</body>
+</html>

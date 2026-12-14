@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head>
+  <title th:text="#{core.error.500.title}"></title>
+</head>
+<body>
+<section class="card sp-card p-4">
+  <h1 class="h4 fw-bold mb-2" th:text="#{core.error.500.title}"></h1>
+  <p class="sp-muted mb-3">
+    <span th:text="#{core.error.500.message}"></span>
+    <span th:if="${errorRef != null}" th:text="${' ' + errorRef}"></span>
+  </p>
+  <div>
+    <a th:href="@{/}" class="btn btn-primary" th:text="#{core.error.back}"></a>
+  </div>
+</section>
+</body>
+</html>

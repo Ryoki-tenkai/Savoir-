@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(pageTitle, content)" th:lang="${#locale.language}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}" />
+  <meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}" />
+  <title th:replace="${pageTitle}">Savoir+</title>
+  <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}" />
+  <link rel="stylesheet" th:href="@{/css/charte.css}" />
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+  <a class="sp-skip-link" href="#main-content" th:text="#{app.skip_to_content}"></a>
+
+  <header class="sp-header py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="sp-brand" th:href="@{/}" th:text="#{app.name}"></a>
+      <a class="sp-nav-link" th:href="@{/}" th:text="#{core.login.back_home}"></a>
+    </div>
+  </header>
+
+  <main id="main-content" class="sp-main container py-5 d-flex flex-column align-items-center justify-content-center">
+    <div class="sp-auth-card">
+      <div th:replace="~{fragments/components :: flash}"></div>
+      <div th:replace="${content}"></div>
+    </div>
+  </main>
+
+  <footer class="sp-footer py-3 mt-auto">
+    <div class="container text-center">
+      <span th:text="#{app.footer.notice}"></span>
+    </div>
+  </footer>
+</body>
+</html>

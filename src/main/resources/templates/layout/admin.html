@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(pageTitle, content)" th:lang="${#locale.language}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}" />
+  <meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}" />
+  <title th:replace="${pageTitle}">Savoir+ Administration</title>
+  <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}" />
+  <link rel="stylesheet" th:href="@{/css/charte.css}" />
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+  <a class="sp-skip-link" href="#main-content" th:text="#{app.skip_to_content}"></a>
+
+  <header class="sp-header py-2">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <a class="sp-brand" th:href="@{/accueil}">
+        <span th:text="#{app.name}"></span>
+        <span class="sp-brand-badge" th:text="#{menu.administration}"></span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <a th:each="entry : ${primaryMenu}"
+           th:href="@{${entry.url()}}"
+           class="sp-nav-link d-none d-md-inline-flex"
+           th:text="#{${entry.labelKey()}}"></a>
+        <form th:action="@{/deconnexion}" method="post" class="d-inline">
+          <button type="submit" class="btn btn-outline-primary" th:text="#{app.nav.logout}"></button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <div class="container sp-main py-4">
+    <div class="row g-4">
+      <aside class="col-12 col-md-3">
+        <nav class="card sp-card p-3 d-flex flex-column gap-1" th:attr="aria-label=#{app.nav.admin_label}">
+          <a th:each="entry : ${adminMenu}"
+             th:href="@{${entry.url()}}"
+             class="sp-nav-link"
+             th:attr="aria-current=${currentPath == entry.url() ? 'page' : null}">
+            <svg class="sp-icon" aria-hidden="true">
+              <use th:attr="href=@{/icons/icons.svg} + '#icon-' + ${entry.iconId()}"></use>
+            </svg>
+            <span th:text="#{${entry.labelKey()}}"></span>
+          </a>
+        </nav>
+      </aside>
+      <main id="main-content" class="col-12 col-md-9">
+        <div th:replace="~{fragments/components :: flash}"></div>
+        <div th:replace="${content}"></div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="sp-footer py-3 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span th:text="#{app.footer.notice}"></span>
+      <span th:text="#{app.footer.timezone}"></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/admin :: layout(~{::title}, ~{::section})}">
+<head>
+  <title th:text="#{administration.index.title}"></title>
+</head>
+<body>
+<section class="card sp-card p-4">
+  <span class="sp-subject-pill sp-subject-pill-amber align-self-start mb-2" th:text="#{core.module.placeholder_badge}"></span>
+  <h1 class="h4 fw-bold mb-2" th:text="#{administration.index.title}"></h1>
+  <p class="sp-muted mb-0" th:text="#{administration.index.subtitle}"></p>
+</section>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head>
+  <title th:text="#{core.styleguide.title}"></title>
+</head>
+<body>
+<section class="d-flex flex-column gap-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1" th:text="#{core.styleguide.title}"></h1>
+    <p class="sp-muted mb-0" th:text="#{core.styleguide.subtitle}"></p>
+  </div>
+
+  <!-- Boutons dans leurs différents états -->
+  <div class="card sp-card p-3">
+    <h2 class="h5 fw-bold mb-3" th:text="#{core.styleguide.buttons}"></h2>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-primary" th:text="#{core.styleguide.btn_primary}"></button>
+      <button type="button" class="btn btn-outline-primary" th:text="#{core.styleguide.btn_outline}"></button>
+      <button type="button" class="btn btn-accent" th:text="#{core.styleguide.btn_accent}"></button>
+      <button type="button" class="btn btn-primary" disabled th:text="#{core.styleguide.btn_disabled}"></button>
+    </div>
+  </div>
+
+  <!-- Alertes -->
+  <div class="card sp-card p-3 d-flex flex-column gap-2">
+    <h2 class="h5 fw-bold mb-2" th:text="#{core.styleguide.alerts}"></h2>
+    <div th:replace="~{fragments/components :: alert('success', 'core.styleguide.alert_success')}"></div>
+    <div th:replace="~{fragments/components :: alert('danger', 'core.styleguide.alert_error')}"></div>
+    <div th:replace="~{fragments/components :: alert('info', 'core.styleguide.alert_info')}"></div>
+  </div>
+
+  <!-- Champs de formulaire (normal et erreur) -->
+  <div class="card sp-card p-3">
+    <h2 class="h5 fw-bold mb-3" th:text="#{core.styleguide.forms}"></h2>
+    <div class="row g-3">
+      <div class="col-12 col-md-6">
+        <div th:replace="~{fragments/components :: formField('sg-name', 'name', 'core.styleguide.field_normal', 'text', '', null)}"></div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div th:replace="~{fragments/components :: formField('sg-email', 'email', 'core.styleguide.field_error', 'email', 'invalide', 'core.styleguide.field_error_msg')}"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carte de leçon, pastilles de matière et barre de progression -->
+  <div class="card sp-card p-3 d-flex flex-column gap-3">
+    <h2 class="h5 fw-bold mb-0" th:text="#{core.styleguide.cards}"></h2>
+    <div class="d-flex flex-wrap gap-2">
+      <span th:replace="~{fragments/components :: subjectPill(#{core.styleguide.lesson_sample_subject}, 'default')}"></span>
+      <span th:replace="~{fragments/components :: subjectPill(#{core.styleguide.lesson_sample_subject}, 'green')}"></span>
+      <span th:replace="~{fragments/components :: subjectPill(#{core.styleguide.lesson_sample_subject}, 'amber')}"></span>
+    </div>
+    <div class="row g-3">
+      <div class="col-12 col-md-4">
+        <article th:replace="~{fragments/components :: lessonCard(#{core.styleguide.lesson_sample_title}, #{core.styleguide.lesson_sample_subject}, #{core.styleguide.lesson_sample_meta}, #{core.styleguide.lesson_sample_duration}, '/catalogue')}"></article>
+      </div>
+      <div class="col-12 col-md-8 d-flex flex-column justify-content-center gap-3">
+        <div th:replace="~{fragments/components :: progressBar(65, 'core.styleguide.progress_label')}"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fil d'Ariane, tableau, pagination, état vide et lecteur vidéo 16/9 -->
+  <div class="card sp-card p-3 d-flex flex-column gap-3">
+    <h2 class="h5 fw-bold mb-0" th:text="#{core.styleguide.table_empty_video}"></h2>
+    <nav th:replace="~{fragments/components :: breadcrumb(${sampleTrail})}"></nav>
+
+    <div th:replace="~{fragments/components :: tableWrapper(~{::thead}, ~{::tbody})}">
+      <thead>
+        <tr>
+          <th th:text="#{core.styleguide.table_col_title}"></th>
+          <th th:text="#{core.styleguide.table_col_subject}"></th>
+          <th th:text="#{core.styleguide.table_col_status}"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td th:text="#{core.styleguide.lesson_sample_title}"></td>
+          <td th:text="#{core.styleguide.lesson_sample_subject}"></td>
+          <td><span th:replace="~{fragments/components :: subjectPill(#{core.styleguide.table_status_published}, 'green')}"></span></td>
+        </tr>
+      </tbody>
+    </div>
+
+    <nav th:replace="~{fragments/components :: pagination(1, 3, '/styleguide')}"></nav>
+    <div th:replace="~{fragments/components :: emptyState('core.components.empty_default')}"></div>
+    <div th:replace="~{fragments/components :: videoContainer('FILE', '/media/videos/demo.mp4', #{core.styleguide.video_placeholder_title})}"></div>
+  </div>
+</section>
+</body>
+</html>

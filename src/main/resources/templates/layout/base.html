@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(pageTitle, content)" th:lang="${#locale.language}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}" />
+  <meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}" />
+  <title th:replace="${pageTitle}">Savoir+</title>
+  <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}" />
+  <link rel="stylesheet" th:href="@{/css/charte.css}" />
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body th:class="${@currentUser.isStudent()} ? 'sp-has-bottom-nav' : ''">
+  <a class="sp-skip-link" href="#main-content" th:text="#{app.skip_to_content}"></a>
+
+  <header class="sp-header py-2">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <a class="sp-brand" th:href="@{/}">
+        <span th:text="#{app.name}"></span>
+        <span class="sp-brand-badge" th:if="${isDevProfile}" th:text="${'DEV'}"></span>
+      </a>
+
+      <!-- Navigation bureau -->
+      <nav class="d-none d-md-flex align-items-center gap-2" th:attr="aria-label=#{app.nav.primary_label}">
+        <a th:each="entry : ${primaryMenu}"
+           th:href="@{${entry.url()}}"
+           class="sp-nav-link"
+           th:attr="aria-current=${currentPath == entry.url() ? 'page' : null}">
+          <svg class="sp-icon" aria-hidden="true">
+            <use th:attr="href=@{/icons/icons.svg} + '#icon-' + ${entry.iconId()}"></use>
+          </svg>
+          <span th:text="#{${entry.labelKey()}}"></span>
+        </a>
+
+        <a th:if="${isDevProfile}" th:href="@{/styleguide}" class="sp-nav-link" th:text="#{app.nav.styleguide}"></a>
+
+        <th:block th:if="${!@currentUser.isAuthenticated()}">
+          <a th:href="@{/connexion}" class="btn btn-outline-primary" th:text="#{app.nav.login}"></a>
+          <a th:href="@{/inscription}" class="btn btn-primary" th:text="#{app.nav.register}"></a>
+        </th:block>
+
+        <th:block th:if="${@currentUser.isAuthenticated()}">
+          <a th:each="entry : ${userMenu}"
+             th:href="@{${entry.url()}}"
+             class="sp-nav-link"
+             th:attr="aria-current=${currentPath == entry.url() ? 'page' : null}">
+            <svg class="sp-icon" aria-hidden="true">
+              <use th:attr="href=@{/icons/icons.svg} + '#icon-' + ${entry.iconId()}"></use>
+            </svg>
+            <span th:text="#{${entry.labelKey()}}"></span>
+          </a>
+          <form th:action="@{/deconnexion}" method="post" class="d-inline">
+            <button type="submit" class="btn btn-outline-primary" th:text="#{app.nav.logout}"></button>
+          </form>
+        </th:block>
+      </nav>
+
+      <!-- Menu mobile repliable sans JavaScript -->
+      <details class="sp-mobile-menu d-md-none">
+        <summary>
+          <svg class="sp-icon" aria-hidden="true"><use th:attr="href=@{/icons/icons.svg#icon-menu}"></use></svg>
+          <span th:text="#{app.nav.menu}"></span>
+        </summary>
+        <nav class="sp-mobile-menu-panel d-flex flex-column gap-2" th:attr="aria-label=#{app.nav.primary_label}">
+          <a th:each="entry : ${primaryMenu}"
+             th:href="@{${entry.url()}}"
+             class="sp-nav-link"
+             th:attr="aria-current=${currentPath == entry.url() ? 'page' : null}">
+            <svg class="sp-icon" aria-hidden="true">
+              <use th:attr="href=@{/icons/icons.svg} + '#icon-' + ${entry.iconId()}"></use>
+            </svg>
+            <span th:text="#{${entry.labelKey()}}"></span>
+          </a>
+          <a th:if="${isDevProfile}" th:href="@{/styleguide}" class="sp-nav-link" th:text="#{app.nav.styleguide}"></a>
+
+          <th:block th:if="${!@currentUser.isAuthenticated()}">
+            <a th:href="@{/connexion}" class="btn btn-outline-primary w-100" th:text="#{app.nav.login}"></a>
+            <a th:href="@{/inscription}" class="btn btn-primary w-100" th:text="#{app.nav.register}"></a>
+          </th:block>
+
+          <th:block th:if="${@currentUser.isAuthenticated()}">
+            <a th:each="entry : ${userMenu}"
+               th:href="@{${entry.url()}}"
+               class="sp-nav-link"
+               th:text="#{${entry.labelKey()}}"></a>
+            <form th:action="@{/deconnexion}" method="post">
+              <button type="submit" class="btn btn-outline-primary w-100" th:text="#{app.nav.logout}"></button>
+            </form>
+          </th:block>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main-content" class="sp-main container py-4">
+    <div th:replace="~{fragments/components :: flash}"></div>
+    <div th:replace="${content}"></div>
+  </main>
+
+  <footer class="sp-footer py-3 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span th:text="#{app.footer.notice}"></span>
+      <span th:text="#{app.footer.timezone}"></span>
+    </div>
+  </footer>
+
+  <!-- Barre de navigation basse mobile pour l'élève -->
+  <nav th:if="${@currentUser.isStudent()}"
+       class="sp-bottom-nav d-md-none"
+       th:attr="aria-label=#{app.nav.mobile_label}">
+    <a th:each="entry : ${primaryMenu}"
+       th:href="@{${entry.url()}}"
+       class="sp-bottom-nav-link"
+       th:attr="aria-current=${currentPath == entry.url() ? 'page' : null}">
+      <svg class="sp-icon" aria-hidden="true">
+        <use th:attr="href=@{/icons/icons.svg} + '#icon-' + ${entry.iconId()}"></use>
+      </svg>
+      <span th:text="#{${entry.labelKey()}}"></span>
+    </a>
+  </nav>
+</body>
+</html>

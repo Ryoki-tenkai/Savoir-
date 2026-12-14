@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head>
+  <title th:text="#{core.error.404.title}"></title>
+</head>
+<body>
+<section class="card sp-card p-4">
+  <h1 class="h4 fw-bold mb-2" th:text="#{core.error.404.title}"></h1>
+  <p class="sp-muted mb-3" th:text="#{core.error.404.message}"></p>
+  <div>
+    <a th:href="@{/}" class="btn btn-primary" th:text="#{core.error.back}"></a>
+  </div>
+</section>
+</body>
+</html>

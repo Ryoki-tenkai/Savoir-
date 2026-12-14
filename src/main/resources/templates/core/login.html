@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/auth :: layout(~{::title}, ~{::section})}">
+<head>
+  <title th:text="#{core.login.title}"></title>
+</head>
+<body>
+<section class="card sp-card p-4">
+  <h1 class="h4 fw-bold mb-1" th:text="#{core.login.title}"></h1>
+  <p class="sp-muted mb-4" th:text="#{core.login.subtitle}"></p>
+
+  <div th:if="${param.locked != null}">
+    <div th:replace="~{fragments/components :: alert('danger', 'core.login.locked')}"></div>
+  </div>
+  <div th:if="${param.error != null and param.locked == null}">
+    <div th:replace="~{fragments/components :: alert('danger', 'core.login.error')}"></div>
+  </div>
+  <div th:if="${param.logout != null}">
+    <div th:replace="~{fragments/components :: alert('success', 'core.login.logout')}"></div>
+  </div>
+
+  <form th:action="@{/connexion}" method="post" class="d-flex flex-column gap-3">
+    <div>
+      <label for="email" class="form-label fw-semibold" th:text="#{core.login.email}"></label>
+      <input id="email" name="email" type="email" autocomplete="email" required class="form-control" />
+    </div>
+    <div>
+      <label for="password" class="form-label fw-semibold" th:text="#{core.login.password}"></label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary w-100" th:text="#{core.login.submit}"></button>
+  </form>
+</section>
+</body>
+</html>
