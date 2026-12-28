@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head>
+  <title th:text="#{catalogue.accueil.title}"></title>
+</head>
+<body>
+<section>
+  <h1 class="h4 fw-bold mb-2" th:text="#{catalogue.accueil.title}"></h1>
+  <p class="sp-muted mb-3"
+     th:text="${showClass} ? #{catalogue.accueil.subtitle_admin} : #{catalogue.accueil.subtitle}"></p>
+
+  <th:block th:if="${lessons.isEmpty()}">
+    <div th:replace="~{fragments/components :: emptyState('catalogue.accueil.empty')}"></div>
+  </th:block>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3" th:unless="${lessons.isEmpty()}">
+    <div class="col" th:each="lesson : ${lessons}">
+      <article th:replace="~{fragments/components :: lessonCard(${lesson.title()}, ${lesson.subjectName()}, ${showClass ? lesson.className() + ' · ' + lesson.chapterTitle() : lesson.chapterTitle()}, ${lesson.durationText()}, ${lesson.url()})}"></article>
+    </div>
+  </div>
+</section>
+</body>
+</html>
