@@ -53,4 +53,40 @@ public interface CatalogueLessonRepository extends Repository<Lesson, Long> {
             @Param("classId") long classId,
             @Param("chapterId") long chapterId,
             Pageable pageable);
+
+    @Query(value = """
+            select new cm.savoirplus.catalogue.service.LessonSummary(
+                l.id, l.title, s.name, ch.title, c.name, l.durationSeconds)
+            from Lesson l
+            join l.chapter ch
+            join ch.subject s
+            join s.schoolClass c
+            where l.status = cm.savoirplus.core.model.LessonStatus.PUBLISHED
+              and (:allClasses = true or c.id = :classId)
+              and (:anySubject = true or s.id = :subjectId)
+              and (:anyChapter = true or ch.id = :chapterId)
+              and (lower(l.title) like :pattern escape '!'
+                   or lower(l.description) like :pattern escape '!')
+            order by l.publishedAt desc nulls last, l.id desc
+            """,
+            countQuery = """
+            select count(l) from Lesson l
+            join l.chapter ch
+            join ch.subject s
+            where l.status = cm.savoirplus.core.model.LessonStatus.PUBLISHED
+              and (:allClasses = true or s.schoolClass.id = :classId)
+              and (:anySubject = true or s.id = :subjectId)
+              and (:anyChapter = true or ch.id = :chapterId)
+              and (lower(l.title) like :pattern escape '!'
+                   or lower(l.description) like :pattern escape '!')
+            """)
+    Page<LessonSummary> search(
+            @Param("allClasses") boolean allClasses,
+            @Param("classId") long classId,
+            @Param("anySubject") boolean anySubject,
+            @Param("subjectId") long subjectId,
+            @Param("anyChapter") boolean anyChapter,
+            @Param("chapterId") long chapterId,
+            @Param("pattern") String pattern,
+            Pageable pageable);
 }
