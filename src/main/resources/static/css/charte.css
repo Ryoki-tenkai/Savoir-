@@ -481,3 +481,14 @@ body.sp-has-bottom-nav {
     scroll-behavior: auto !important;
   }
 }
+
+/* Catalogue : liens d'un niveau de l'arborescence */
+.sp-list-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--sp-space-3) var(--sp-space-4);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}

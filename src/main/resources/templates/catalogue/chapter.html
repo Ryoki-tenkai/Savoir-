@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head>
+  <title th:text="${view.title()}"></title>
+</head>
+<body>
+<section>
+  <nav th:replace="~{fragments/components :: breadcrumb(${view.trail()})}"></nav>
+  <h1 class="h4 fw-bold mb-3" th:text="${view.title()}"></h1>
+
+  <th:block th:if="${view.lessons().isEmpty()}">
+    <div th:replace="~{fragments/components :: emptyState('catalogue.browse.empty_lessons')}"></div>
+  </th:block>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mb-3" th:unless="${view.lessons().isEmpty()}">
+    <div class="col" th:each="lesson : ${view.lessons().getContent()}">
+      <article th:replace="~{fragments/components :: lessonCard(${lesson.title()}, ${lesson.subjectName()}, ${lesson.chapterTitle()}, ${lesson.durationText()}, ${lesson.url()})}"></article>
+    </div>
+  </div>
+
+  <nav th:replace="~{fragments/components :: pagination(${view.lessons().getNumber()}, ${view.lessons().getTotalPages()}, ${view.baseUrl()})}"></nav>
+</section>
+</body>
+</html>

@@ -119,8 +119,8 @@
     <li th:each="step, stat : ${trail}"
         th:class="'breadcrumb-item' + (${stat.last} ? ' active' : '')"
         th:attr="aria-current=${stat.last ? 'page' : null}">
-      <a th:if="${!stat.last}" th:href="@{${step.url}}" th:text="#{${step.labelKey}}"></a>
-      <span th:if="${stat.last}" th:text="#{${step.labelKey}}"></span>
+      <a th:if="${!stat.last}" th:href="@{${step.url}}" th:text="${step.labelKey != null} ? #{${step.labelKey}} : ${step.label}"></a>
+      <span th:if="${stat.last}" th:text="${step.labelKey != null} ? #{${step.labelKey}} : ${step.label}"></span>
     </li>
   </ol>
 </nav>
