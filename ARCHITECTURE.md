@@ -113,3 +113,14 @@ erDiagram
 1. Définissez la clé sous la forme `<module>.<page>.<element>` dans `src/main/resources/messages.properties`.
 2. Ajoutez sa traduction dans `src/main/resources/messages_en.properties`.
 3. Affichez-la dans le gabarit via `th:text="#{<module>.<page>.<element>}"`.
+
+## Routes du module catalogue
+
+| Route | Contenu |
+| --- | --- |
+| `/accueil` | 10 dernières leçons publiées visibles |
+| `/catalogue` | systèmes (ADMIN) ou matières de la classe (élève) |
+| `/catalogue/{systemes,cycles,classes,matieres,chapitres}/{id}` | niveau suivant ; 404 si inconnu ou interdit |
+| `/recherche` | GET `q`, `matiereId`, `chapitreId`, `page` |
+
+La visibilité vient de `VisibilityService`. Le module `lecture` ne peut pas l'importer et doit vérifier la classe de son côté sur `/lecture/{id}`.
