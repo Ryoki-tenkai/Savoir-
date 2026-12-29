@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head>
+  <title th:text="${view.title()} ?: #{catalogue.browse.title}"></title>
+</head>
+<body>
+<section>
+  <nav th:replace="~{fragments/components :: breadcrumb(${view.trail()})}"></nav>
+  <h1 class="h4 fw-bold mb-3" th:text="${view.title()} ?: #{catalogue.browse.title}"></h1>
+
+  <th:block th:if="${view.items().isEmpty()}">
+    <div th:replace="~{fragments/components :: emptyState(${view.emptyKey()})}"></div>
+  </th:block>
+
+  <ul class="list-group" th:unless="${view.items().isEmpty()}">
+    <li class="list-group-item p-0" th:each="item : ${view.items()}">
+      <a class="sp-list-link" th:href="@{${item.url()}}" th:text="${item.label()}"></a>
+    </li>
+  </ul>
+</section>
+</body>
+</html>
